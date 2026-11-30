@@ -2166,8 +2166,8 @@ def executar_edo_2ordem():
         
         # Exibir resultados
         print(f"\nSolução da EDO de 2ª ordem:")
-        # Use double-quoted string literal inside f-string expression to avoid backslash in expressions
-        print(f"{'x':>10} {'y':>15} {"y'":>15}")
+        rotulo_dy = "y'"  # fora da f-string: reutilizar aspas dentro dela só vale no Python 3.12+
+        print(f"{'x':>10} {'y':>15} {rotulo_dy:>15}")
         print("-" * 40)
         
         for i, (x, u) in enumerate(zip(t_vals, u_vals)):
