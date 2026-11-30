@@ -85,7 +85,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_interpolation_inputs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Valida entradas para funções de interpolação.</span>
+<span class="w">    </span><span class="sd">"""Valida entradas para funções de interpolação.</span>
 
 <span class="sd">    Esta função realiza validações abrangentes dos dados de entrada para garantir</span>
 <span class="sd">    que a interpolação possa ser realizada corretamente.</span>
@@ -110,49 +110,49 @@
 <span class="sd">        diferentes, pontos x duplicados, etc.).</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        Se os dados não puderem ser convertidos para números reais.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Validação de tipo e conversão</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Os dados de entrada devem ser numéricos. Erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Os dados de entrada devem ser numéricos. Erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação de dimensionalidade</span>
     <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;x deve ser um array 1D. Recebido: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">D com shape </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x deve ser um array 1D. Recebido: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">D com shape </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;y deve ser um array 1D. Recebido: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">D com shape </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"y deve ser um array 1D. Recebido: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">D com shape </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação de comprimento</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;x e y devem ter o mesmo comprimento. x: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">, y: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x e y devem ter o mesmo comprimento. x: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">, y: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;São necessários pelo menos 2 pontos para interpolação. Recebidos: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"São necessários pelo menos 2 pontos para interpolação. Recebidos: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação de pontos x únicos</span>
     <span class="n">unique_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">unique_x</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
         <span class="n">duplicates</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Os pontos x devem ser únicos. Pontos duplicados encontrados: </span><span class="si">{</span><span class="n">duplicates</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Os pontos x devem ser únicos. Pontos duplicados encontrados: </span><span class="si">{</span><span class="n">duplicates</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação de valores finitos (não NaN ou infinito)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Todos os valores em x devem ser finitos (não NaN ou infinito)&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Todos os valores em x devem ser finitos (não NaN ou infinito)"</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Todos os valores em y devem ser finitos (não NaN ou infinito)&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Todos os valores em y devem ser finitos (não NaN ou infinito)"</span><span class="p">)</span>
 
     <span class="c1"># Validação opcional do ponto de interpolação</span>
     <span class="k">if</span> <span class="n">xp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">xp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_max_grau</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Valida e ajusta o grau máximo para interpolação polinomial.</span>
+<span class="w">    </span><span class="sd">"""Valida e ajusta o grau máximo para interpolação polinomial.</span>
 
 <span class="sd">    Esta função garante que o grau do polinômio interpolador seja válido</span>
 <span class="sd">    dado o número de pontos disponíveis. O grau máximo possível é n-1,</span>
@@ -177,10 +177,10 @@
 <span class="sd">        Se max_grau não for None, int ou conversível para int.</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        Se n for menor que 2 ou max_grau for negativo.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Validação do número de pontos</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Número de pontos deve ser um inteiro &gt;= 2. Recebido: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Número de pontos deve ser um inteiro &gt;= 2. Recebido: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Caso padrão: usar grau máximo possível</span>
     <span class="k">if</span> <span class="n">max_grau</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -190,11 +190,11 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="n">max_grau</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">max_grau</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_grau deve ser um inteiro ou None. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">max_grau</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_grau deve ser um inteiro ou None. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">max_grau</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação do valor</span>
     <span class="k">if</span> <span class="n">max_grau</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_grau deve ser não-negativo. Recebido: </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_grau deve ser não-negativo. Recebido: </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Ajuste automático se fora do limite</span>
     <span class="k">if</span> <span class="n">max_grau</span> <span class="o">&gt;</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
@@ -207,7 +207,7 @@
 <div class="viewcode-block" id="dados_interpolacao">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.dados_interpolacao">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dados_interpolacao</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Lê interativamente pontos para interpolação com validação robusta.</span>
+<span class="w">    </span><span class="sd">"""Lê interativamente pontos para interpolação com validação robusta.</span>
 
 <span class="sd">    Esta função solicita ao usuário os dados necessários para interpolação:</span>
 <span class="sd">    número de pontos, coordenadas x e y, e ponto de interpolação.</span>
@@ -227,79 +227,79 @@
 <span class="sd">        Se os dados inseridos forem inválidos.</span>
 <span class="sd">    KeyboardInterrupt</span>
 <span class="sd">        Se o usuário interromper a entrada (Ctrl+C).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Leitura e validação do número de pontos</span>
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">n_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Digite o número de pontos (n &gt;= 2): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="n">n_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Digite o número de pontos (n &gt;= 2): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                 <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_str</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: São necessários pelo menos 2 pontos. Tente novamente.&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: São necessários pelo menos 2 pontos. Tente novamente."</span><span class="p">)</span>
                     <span class="k">continue</span>
                 <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>  <span class="c1"># Limite razoável para evitar entrada excessiva</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Número máximo de pontos é 100. Tente novamente.&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: Número máximo de pontos é 100. Tente novamente."</span><span class="p">)</span>
                     <span class="k">continue</span>
                 <span class="k">break</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Digite um número inteiro válido. Tente novamente.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: Digite um número inteiro válido. Tente novamente."</span><span class="p">)</span>
 
         <span class="n">x_vals</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">y_vals</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="c1"># Leitura dos pontos com validação</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Digite as coordenadas para </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> pontos:&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Digite as coordenadas para </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> pontos:"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
             <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">x_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;x[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] = &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                    <span class="n">x_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] = "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                     <span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x_str</span><span class="p">)</span>
-                    <span class="n">y_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;y[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] = &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                    <span class="n">y_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">"y[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] = "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                     <span class="n">y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">y_str</span><span class="p">)</span>
 
                     <span class="c1"># Verificação de valores finitos</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">y</span><span class="p">)):</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Valores devem ser finitos (não NaN ou infinito). Tente novamente.&quot;</span><span class="p">)</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: Valores devem ser finitos (não NaN ou infinito). Tente novamente."</span><span class="p">)</span>
                         <span class="k">continue</span>
 
                     <span class="n">x_vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
                     <span class="n">y_vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
                     <span class="k">break</span>
                 <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Digite números válidos. Tente novamente.&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: Digite números válidos. Tente novamente."</span><span class="p">)</span>
 
         <span class="c1"># Validação adicional: pontos x únicos</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">x_vals</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_vals</span><span class="p">):</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Aviso: Alguns pontos x são duplicados. A interpolação pode não funcionar corretamente.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Aviso: Alguns pontos x são duplicados. A interpolação pode não funcionar corretamente."</span><span class="p">)</span>
 
         <span class="c1"># Leitura do ponto de interpolação</span>
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">x_interp_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Digite o valor de x para interpolar: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="n">x_interp_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Digite o valor de x para interpolar: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                 <span class="n">x_interp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x_interp_str</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x_interp</span><span class="p">):</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: O ponto de interpolação deve ser finito. Tente novamente.&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: O ponto de interpolação deve ser finito. Tente novamente."</span><span class="p">)</span>
                     <span class="k">continue</span>
 
                 <span class="k">break</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Digite um número válido. Tente novamente.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: Digite um número válido. Tente novamente."</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">x_vals</span><span class="p">,</span> <span class="n">y_vals</span><span class="p">,</span> <span class="n">x_interp</span>
 
     <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">Entrada interrompida pelo usuário.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">Entrada interrompida pelo usuário."</span><span class="p">)</span>
         <span class="k">raise</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Erro inesperado na leitura dos dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Erro inesperado na leitura dos dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">raise</span></div>
 
 
 <div class="viewcode-block" id="obter_max_grau">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.obter_max_grau">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">obter_max_grau</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Solicita ao usuário o grau máximo para interpolação.</span>
+<span class="w">    </span><span class="sd">"""Solicita ao usuário o grau máximo para interpolação.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -310,25 +310,25 @@
 <span class="sd">    -------</span>
 <span class="sd">    int or None</span>
 <span class="sd">        Grau máximo escolhido ou ``None`` para usar o máximo disponível.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">val</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Digite o grau máximo desejado (máximo </span><span class="si">{</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">), ou deixe vazio para usar o máximo: &quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Digite o grau máximo desejado (máximo </span><span class="si">{</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">), ou deixe vazio para usar o máximo: "</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s1">''</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">grau</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">grau</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">grau</span> <span class="o">&gt;</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Após limite, usando o máximo possível.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Após limite, usando o máximo possível."</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="n">grau</span>
     <span class="k">except</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Entrada inválida, usando o máximo possível.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Entrada inválida, usando o máximo possível."</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="verifica_espaçamento_uniforme">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.verifica_espaçamento_uniforme">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">verifica_espaçamento_uniforme</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-15</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica se os pontos x possuem espaçamento uniforme.</span>
+<span class="w">    </span><span class="sd">"""Verifica se os pontos x possuem espaçamento uniforme.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -341,7 +341,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    (bool, float)</span>
 <span class="sd">        Tupla (eh_uniforme, h) onde h é o passo estimado entre pontos.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">h</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">h</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">h</span></div>
 
@@ -349,7 +349,7 @@
 <div class="viewcode-block" id="tabela_diferencas_divididas">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.tabela_diferencas_divididas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcula a tabela de diferenças divididas (Newton).</span>
+<span class="w">    </span><span class="sd">"""Calcula a tabela de diferenças divididas (Newton).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -360,7 +360,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    list of lists</span>
 <span class="sd">        Tabela em que cada linha j contém as diferenças divididas de ordem j.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">_validate_interpolation_inputs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">tabela</span> <span class="o">=</span> <span class="p">[</span><span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">()]</span>
@@ -380,16 +380,16 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">imprimir_tabela_diferencas_divididas</span><span class="p">(</span><span class="n">tabela</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">verbose</span><span class="p">:</span>
         <span class="k">return</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Tabela de Diferenças Divididas:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tabela de Diferenças Divididas:"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
-        <span class="n">linha</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">else</span> <span class="s2">&quot; &quot;</span> <span class="o">*</span> <span class="mi">12</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">))]</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">linha</span><span class="p">))</span></div>
+        <span class="n">linha</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">else</span> <span class="s2">" "</span> <span class="o">*</span> <span class="mi">12</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">))]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">linha</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="tabela_diferencas_finitas">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.tabela_diferencas_finitas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">tabela_diferencas_finitas</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcula tabela de diferenças finitas progressivas.</span>
+<span class="w">    </span><span class="sd">"""Calcula tabela de diferenças finitas progressivas.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -400,12 +400,12 @@
 <span class="sd">    -------</span>
 <span class="sd">    list of lists</span>
 <span class="sd">        Tabela de diferenças finitas progressivas.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;y deve ser um array 1D.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"y deve ser um array 1D."</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;São necessários pelo menos 2 pontos para diferenças finitas.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"São necessários pelo menos 2 pontos para diferenças finitas."</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
     <span class="n">tabela</span> <span class="o">=</span> <span class="p">[</span><span class="n">y</span><span class="o">.</span><span class="n">copy</span><span class="p">()]</span>
     <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
@@ -421,29 +421,29 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">imprimir_tabela_diferencas_finitas</span><span class="p">(</span><span class="n">tabela</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">verbose</span><span class="p">:</span>
         <span class="k">return</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Tabela de Diferenças Finitas Progressivas:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tabela de Diferenças Finitas Progressivas:"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
-        <span class="n">linha</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">else</span> <span class="s2">&quot; &quot;</span> <span class="o">*</span> <span class="mi">12</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">))]</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">linha</span><span class="p">))</span></div>
+        <span class="n">linha</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;12.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="k">else</span> <span class="s2">" "</span> <span class="o">*</span> <span class="mi">12</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela</span><span class="p">))]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">linha</span><span class="p">))</span></div>
 
 
 
 <div class="viewcode-block" id="perguntar_erro">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.perguntar_erro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">perguntar_erro</span><span class="p">(</span><span class="n">x_vals</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">grau</span><span class="p">,</span> <span class="n">valor_interpolado</span><span class="p">):</span>
-    <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Deseja calcular erro truncamento e erro real? (s/n) &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">resposta</span> <span class="o">==</span> <span class="s1">&#39;s&#39;</span><span class="p">:</span>
-        <span class="n">func_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Digite a função f(x) em Python (ex: exp(x)): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Deseja calcular erro truncamento e erro real? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">resposta</span> <span class="o">==</span> <span class="s1">'s'</span><span class="p">:</span>
+        <span class="n">func_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Digite a função f(x) em Python (ex: exp(x)): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">calcular_erro</span><span class="p">(</span><span class="n">func_str</span><span class="p">,</span> <span class="n">x_vals</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">grau</span><span class="p">,</span> <span class="n">valor_interpolado</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Cálculo de erro não realizado.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Cálculo de erro não realizado."</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="calcular_erro">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.calcular_erro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">calcular_erro</span><span class="p">(</span><span class="n">func_str</span><span class="p">,</span> <span class="n">x_vals</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">grau</span><span class="p">,</span> <span class="n">valor_interpolado</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calcula estimativa do erro de truncamento do polinômio interpolador.</span>
+<span class="w">    </span><span class="sd">"""Calcula estimativa do erro de truncamento do polinômio interpolador.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -462,8 +462,8 @@
 <span class="sd">    -------</span>
 <span class="sd">    (float, None)</span>
 <span class="sd">        Erro de truncamento máximo estimado e None (placeholder para erro real).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
     <span class="n">f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">func_str</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># derivada de ordem n+1 para estimar erro máximo (limitante superior)</span>
@@ -482,22 +482,22 @@
         <span class="n">erro_trunc_max</span> <span class="o">=</span> <span class="p">(</span><span class="n">f_deriv_max</span> <span class="o">/</span> <span class="n">factorial</span><span class="p">(</span><span class="n">grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">produto</span><span class="p">)</span>
 
         <span class="c1"># Exibe informações e valores</span>
-        <span class="c1"># print(f&quot;\nFunção: {func_str}&quot;)</span>
-        <span class="c1"># print(f&quot;Derivada de ordem {grau+1} máxima em x = {x_max}: {f_deriv_max}&quot;)</span>
-        <span class="c1">#print(f&quot;Produto dos termos (x_interp - xi): {produto}&quot;)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de truncamento máximo): </span><span class="si">{</span><span class="n">erro_trunc_max</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="c1"># deixar so o erro truncamento, q é o ideal é necessário (prática 21/10)</span>
+        <span class="c1"># print(f"\nFunção: {func_str}")</span>
+        <span class="c1"># print(f"Derivada de ordem {grau+1} máxima em x = {x_max}: {f_deriv_max}")</span>
+        <span class="c1">#print(f"Produto dos termos (x_interp - xi): {produto}")</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Erro de truncamento máximo): </span><span class="si">{</span><span class="n">erro_trunc_max</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="c1"># deixar so o erro truncamento, q é o ideal é necessário (prática 21/10)</span>
         
         <span class="k">return</span> <span class="n">erro_trunc_max</span><span class="p">,</span> <span class="kc">None</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao calcular erro truncamento máximo: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Erro ao calcular erro truncamento máximo: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="newton_dif_divididas">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.newton_dif_divididas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">newton_dif_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela_diferencas</span><span class="p">,</span> <span class="n">xp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabela</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Avalia o polinômio interpolador de Newton usando diferenças divididas.</span>
+<span class="w">    </span><span class="sd">"""Avalia o polinômio interpolador de Newton usando diferenças divididas.</span>
 
 <span class="sd">    Esta função implementa o método de interpolação polinomial de Newton baseado</span>
 <span class="sd">    em diferenças divididas, que é numericamente mais estável que o método de</span>
@@ -523,11 +523,11 @@
 <span class="sd">        Se False (padrão), executa silenciosamente.</span>
 <span class="sd">    tabela : bool or None, optional</span>
 <span class="sd">        Se True, mostra a tabela de diferenças divididas utilizada.</span>
-<span class="sd">        Se None (padrão), usa o valor da variável global &#39;tabela&#39; ou False.</span>
+<span class="sd">        Se None (padrão), usa o valor da variável global 'tabela' ou False.</span>
 <span class="sd">    grafico : bool or None, optional</span>
 <span class="sd">        Se True, gera um gráfico mostrando os pontos originais, a curva</span>
 <span class="sd">        interpolada e o ponto de interpolação. Se None (padrão), usa o valor</span>
-<span class="sd">        da variável global &#39;grafico&#39; ou False. Requer matplotlib instalado.</span>
+<span class="sd">        da variável global 'grafico' ou False. Requer matplotlib instalado.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -567,26 +567,26 @@
 <span class="sd">    &gt;&gt;&gt; # Interpolação quadrática</span>
 <span class="sd">    &gt;&gt;&gt; newton_dif_divididas(x, tabela, 1.5, max_grau=2)</span>
 <span class="sd">    2.25</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Validações de entrada</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;x deve ser um array 1D. Recebido: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">D&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x deve ser um array 1D. Recebido: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">D"</span><span class="p">)</span>
 
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;São necessários pelo menos 2 pontos para interpolação. Recebidos: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"São necessários pelo menos 2 pontos para interpolação. Recebidos: </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação da tabela de diferenças divididas</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tabela_diferencas</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;tabela_diferencas deve ser uma lista de listas&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"tabela_diferencas deve ser uma lista de listas"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tabela_diferencas</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;tabela_diferencas não pode estar vazia&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"tabela_diferencas não pode estar vazia"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">tabela_diferencas</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">!=</span> <span class="n">n</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;A primeira linha da tabela deve ter </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> elementos. &quot;</span>
-                        <span class="sa">f</span><span class="s2">&quot;Recebidos: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela_diferencas</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A primeira linha da tabela deve ter </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> elementos. "</span>
+                        <span class="sa">f</span><span class="s2">"Recebidos: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tabela_diferencas</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Validação do grau máximo</span>
     <span class="n">max_grau</span> <span class="o">=</span> <span class="n">_validate_max_grau</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">)</span>
@@ -595,17 +595,17 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="n">xp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">xp</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;O ponto de interpolação xp deve ser finito (não NaN ou infinito)&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"O ponto de interpolação xp deve ser finito (não NaN ou infinito)"</span><span class="p">)</span>
 
     <span class="c1"># Configuração dos flags de saída</span>
     <span class="c1"># Se verbose=True e tabela/grafico não forem informados, habilita-os automaticamente</span>
     <span class="k">if</span> <span class="n">tabela</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;tabela&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'tabela'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;grafico&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'grafico'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
     <span class="c1"># Exibição da tabela se solicitado</span>
     <span class="k">if</span> <span class="n">tabela</span><span class="p">:</span>
@@ -616,21 +616,21 @@
     <span class="n">termo</span> <span class="o">=</span> <span class="mf">1.0</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Cálculo passo a passo - Newton Diferenças Divididas (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">):&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = f[x₀] = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Cálculo passo a passo - Newton Diferenças Divididas (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = f[x₀] = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">termos</span> <span class="o">=</span> <span class="p">[</span><span class="n">resultado</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
         <span class="c1"># Cálculo do termo (xp - x[j]) para j = 0 até i-1</span>
         <span class="n">termo_parcial</span> <span class="o">=</span> <span class="mf">1.0</span>
-        <span class="n">termo_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">termo_str</span> <span class="o">=</span> <span class="s2">""</span>
 
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
             <span class="n">termo_parcial</span> <span class="o">*=</span> <span class="p">(</span><span class="n">xp</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="n">termo_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">&quot;(xp - x[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">])&quot;</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot; · (xp - x[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">])&quot;</span>
+                <span class="n">termo_str</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"(xp - x[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">])"</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">" · (xp - x[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">])"</span>
                 <span class="k">if</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-                    <span class="n">termo_str</span> <span class="o">+=</span> <span class="s2">&quot; · &quot;</span>
+                    <span class="n">termo_str</span> <span class="o">+=</span> <span class="s2">" · "</span>
 
         <span class="c1"># Adição do termo da diferença dividida</span>
         <span class="n">diferenca_dividida</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tabela_diferencas</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
@@ -639,14 +639,14 @@
         <span class="n">termos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">termo_completo</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Termo </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: f[x₀,x₁,...,x_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] = </span><span class="si">{</span><span class="n">diferenca_dividida</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;         </span><span class="si">{</span><span class="n">termo_str</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo_parcial</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;         Contribuição: </span><span class="si">{</span><span class="n">diferenca_dividida</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> × </span><span class="si">{</span><span class="n">termo_parcial</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo_completo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;         Parcial: </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Termo </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: f[x₀,x₁,...,x_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] = </span><span class="si">{</span><span class="n">diferenca_dividida</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"         </span><span class="si">{</span><span class="n">termo_str</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo_parcial</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"         Contribuição: </span><span class="si">{</span><span class="n">diferenca_dividida</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> × </span><span class="si">{</span><span class="n">termo_parcial</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo_completo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"         Parcial: </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="n">termos_str</span> <span class="o">=</span> <span class="s2">&quot; + &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">])</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">termos_str</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">termos_str</span> <span class="o">=</span> <span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">termos_str</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Geração do gráfico se solicitado</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">and</span> <span class="n">verbose</span><span class="p">:</span>
@@ -657,8 +657,8 @@
             <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 
             <span class="c1"># Plot dos pontos originais</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela_diferencas</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">&#39;ro-&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Pontos de interpolação&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela_diferencas</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s1">'ro-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="s1">'Pontos de interpolação'</span><span class="p">)</span>
 
             <span class="c1"># Plot da curva interpolada</span>
             <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -667,22 +667,22 @@
             <span class="n">y_interp</span> <span class="o">=</span> <span class="p">[</span><span class="n">newton_dif_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela_diferencas</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span>
                                            <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabela</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                        <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x_interp</span><span class="p">]</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">&#39;b-&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Polinômio interpolador (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Polinômio interpolador (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
 
             <span class="c1"># Destaque do ponto interpolado</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">resultado</span><span class="p">],</span> <span class="s1">&#39;gx&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">resultado</span><span class="p">],</span> <span class="s1">'gx'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
 
             <span class="c1"># Configurações do gráfico</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Interpolação Newton - Diferenças Divididas (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">,</span>
-                     <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Interpolação Newton - Diferenças Divididas (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">,</span>
+                     <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'bold'</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 
             <span class="c1"># Ajuste dos limites se necessário</span>
             <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y_interp</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">y_interp</span><span class="p">)</span>
@@ -694,10 +694,10 @@
 
         <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Aviso: Matplotlib não está instalado. Não foi possível gerar o gráfico.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Aviso: Matplotlib não está instalado. Não foi possível gerar o gráfico."</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Aviso: Erro ao gerar gráfico: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aviso: Erro ao gerar gráfico: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">resultado</span></div>
 
@@ -705,7 +705,7 @@
 <div class="viewcode-block" id="gregory_newton_progressivo">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.gregory_newton_progressivo">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">gregory_newton_progressivo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabela</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Avalia o polinômio interpolador de Gregory-Newton progressivo.</span>
+<span class="w">    </span><span class="sd">"""Avalia o polinômio interpolador de Gregory-Newton progressivo.</span>
 
 <span class="sd">    Esta função implementa o método de interpolação polinomial de Gregory-Newton</span>
 <span class="sd">    progressivo, que utiliza diferenças finitas para interpolação em pontos</span>
@@ -729,11 +729,11 @@
 <span class="sd">        Se False (padrão), executa silenciosamente.</span>
 <span class="sd">    tabela : bool or None, optional</span>
 <span class="sd">        Se True, mostra a tabela de diferenças finitas utilizada.</span>
-<span class="sd">        Se None (padrão), usa o valor da variável global &#39;tabela&#39; ou False.</span>
+<span class="sd">        Se None (padrão), usa o valor da variável global 'tabela' ou False.</span>
 <span class="sd">    grafico : bool or None, optional</span>
 <span class="sd">        Se True, gera um gráfico mostrando os pontos originais, a curva</span>
 <span class="sd">        interpolada e o ponto de interpolação. Se None (padrão), usa o valor</span>
-<span class="sd">        da variável global &#39;grafico&#39; ou False. Requer matplotlib instalado.</span>
+<span class="sd">        da variável global 'grafico' ou False. Requer matplotlib instalado.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -774,7 +774,7 @@
 <span class="sd">    &gt;&gt;&gt; # Interpolação cúbica</span>
 <span class="sd">    &gt;&gt;&gt; gregory_newton_progressivo(x, y, 1.5, max_grau=3)</span>
 <span class="sd">    3.25</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Validações de entrada</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">_validate_interpolation_inputs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -783,21 +783,21 @@
     <span class="c1"># Verificação de espaçamento uniforme</span>
     <span class="n">espacamento_uniforme</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">verifica_espaçamento_uniforme</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">espacamento_uniforme</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Os pontos x devem estar igualmente espaçados para &quot;</span>
-                        <span class="s2">&quot;o método Gregory-Newton progressivo. Use newton_dif_divididas &quot;</span>
-                        <span class="s2">&quot;para pontos não-uniformemente espaçados.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Os pontos x devem estar igualmente espaçados para "</span>
+                        <span class="s2">"o método Gregory-Newton progressivo. Use newton_dif_divididas "</span>
+                        <span class="s2">"para pontos não-uniformemente espaçados."</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-15</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;O espaçamento entre pontos x é muito pequeno ou zero.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"O espaçamento entre pontos x é muito pequeno ou zero."</span><span class="p">)</span>
 
     <span class="c1"># Conversão e validação do ponto de interpolação</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">xp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">xp</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;O ponto de interpolação xp deve ser finito (não NaN ou infinito)&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"O ponto de interpolação xp deve ser finito (não NaN ou infinito)"</span><span class="p">)</span>
 
     <span class="c1"># Cálculo da variável reduzida s = (xp - x[0]) / h</span>
     <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">xp</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">h</span>
@@ -808,9 +808,9 @@
     <span class="c1"># Configuração dos flags de saída</span>
     <span class="c1"># Se verbose=True e tabela/grafico não forem informados, habilita-os automaticamente</span>
     <span class="k">if</span> <span class="n">tabela</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;tabela&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'tabela'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;grafico&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'grafico'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
     <span class="c1"># Exibição da tabela se solicitado</span>
     <span class="k">if</span> <span class="n">tabela</span><span class="p">:</span>
@@ -821,10 +821,10 @@
     <span class="n">termo</span> <span class="o">=</span> <span class="mf">1.0</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Cálculo passo a passo - Gregory-Newton Progressivo (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">):&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Passo h = </span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Variável reduzida s = (xp - x[0]) / h = (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) / </span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;P(</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) = y[0] = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Cálculo passo a passo - Gregory-Newton Progressivo (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Passo h = </span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Variável reduzida s = (xp - x[0]) / h = (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) / </span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) = y[0] = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">termos</span> <span class="o">=</span> <span class="p">[</span><span class="n">resultado</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
@@ -840,14 +840,14 @@
         <span class="n">termos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">termo_completo</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Termo </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: Δ^</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> y[0] = </span><span class="si">{</span><span class="n">delta_k</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;         Binomial: s(s-1)...(s-</span><span class="si">{</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">)/</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">! = </span><span class="si">{</span><span class="n">termo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;         Contribuição: </span><span class="si">{</span><span class="n">delta_k</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> × </span><span class="si">{</span><span class="n">termo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo_completo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;         Parcial: </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Termo </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: Δ^</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> y[0] = </span><span class="si">{</span><span class="n">delta_k</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"         Binomial: s(s-1)...(s-</span><span class="si">{</span><span class="n">k</span><span class="o">-</span><span class="mi">1</span><span class="si">}</span><span class="s2">)/</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">! = </span><span class="si">{</span><span class="n">termo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"         Contribuição: </span><span class="si">{</span><span class="n">delta_k</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> × </span><span class="si">{</span><span class="n">termo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo_completo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"         Parcial: </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="n">termos_str</span> <span class="o">=</span> <span class="s2">&quot; + &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">])</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">P(</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">termos_str</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">termos_str</span> <span class="o">=</span> <span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">termos</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">P(</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">termos_str</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Geração do gráfico se solicitado</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">and</span> <span class="n">verbose</span><span class="p">:</span>
@@ -858,8 +858,8 @@
             <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 
             <span class="c1"># Plot dos pontos originais</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s1">&#39;ro-&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Pontos de interpolação&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'ro-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="s1">'Pontos de interpolação'</span><span class="p">)</span>
 
             <span class="c1"># Plot da curva interpolada</span>
             <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -868,22 +868,22 @@
             <span class="n">y_interp</span> <span class="o">=</span> <span class="p">[</span><span class="n">gregory_newton_progressivo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span>
                                                   <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabela</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                        <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x_interp</span><span class="p">]</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">&#39;b-&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Polinômio interpolador (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Polinômio interpolador (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
 
             <span class="c1"># Destaque do ponto interpolado</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">resultado</span><span class="p">],</span> <span class="s1">&#39;gx&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">resultado</span><span class="p">],</span> <span class="s1">'gx'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
 
             <span class="c1"># Configurações do gráfico</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Interpolação Gregory-Newton Progressivo (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">,</span>
-                     <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Interpolação Gregory-Newton Progressivo (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">,</span>
+                     <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'bold'</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 
             <span class="c1"># Ajuste dos limites se necessário</span>
             <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y_interp</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">y_interp</span><span class="p">)</span>
@@ -895,10 +895,10 @@
 
         <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Aviso: Matplotlib não está instalado. Não foi possível gerar o gráfico.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Aviso: Matplotlib não está instalado. Não foi possível gerar o gráfico."</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Aviso: Erro ao gerar gráfico: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aviso: Erro ao gerar gráfico: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">resultado</span></div>
 
@@ -906,7 +906,7 @@
 <div class="viewcode-block" id="lagrange_interpol">
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.lagrange_interpol">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabela</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Avalia o polinômio interpolador de Lagrange em um ponto específico.</span>
+<span class="w">    </span><span class="sd">"""Avalia o polinômio interpolador de Lagrange em um ponto específico.</span>
 
 <span class="sd">    Esta função implementa o método de interpolação polinomial de Lagrange,</span>
 <span class="sd">    que constrói um polinômio que passa exatamente pelos pontos dados.</span>
@@ -928,11 +928,11 @@
 <span class="sd">        Se False (padrão), executa silenciosamente.</span>
 <span class="sd">    tabela : bool or None, optional</span>
 <span class="sd">        Se True, mostra tabela com os pontos de interpolação utilizados.</span>
-<span class="sd">        Se None (padrão), usa o valor da variável global &#39;tabela&#39; ou False.</span>
+<span class="sd">        Se None (padrão), usa o valor da variável global 'tabela' ou False.</span>
 <span class="sd">    grafico : bool or None, optional</span>
 <span class="sd">        Se True, gera um gráfico mostrando os pontos originais, a curva</span>
 <span class="sd">        interpolada e o ponto de interpolação. Se None (padrão), usa o valor</span>
-<span class="sd">        da variável global &#39;grafico&#39; ou False. Requer matplotlib instalado.</span>
+<span class="sd">        da variável global 'grafico' ou False. Requer matplotlib instalado.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -972,7 +972,7 @@
 <span class="sd">    &gt;&gt;&gt; # Interpolação quadrática</span>
 <span class="sd">    &gt;&gt;&gt; lagrange_interpol(x, y, 1.5, max_grau=2)</span>
 <span class="sd">    2.25</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Validações de entrada</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">_validate_interpolation_inputs</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
     <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -982,10 +982,10 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="n">xp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"O ponto de interpolação xp deve ser um número. Recebido: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">xp</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">xp</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;O ponto de interpolação xp deve ser finito (não NaN ou infinito)&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"O ponto de interpolação xp deve ser finito (não NaN ou infinito)"</span><span class="p">)</span>
 
     <span class="c1"># Inicialização do resultado</span>
     <span class="n">yp</span> <span class="o">=</span> <span class="mf">0.0</span>
@@ -993,23 +993,23 @@
     <span class="c1"># Configuração dos flags de saída</span>
     <span class="c1"># Se verbose=True e tabela/grafico não forem informados, habilita-os automaticamente</span>
     <span class="k">if</span> <span class="n">tabela</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;tabela&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'tabela'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;grafico&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">verbose</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'grafico'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
     <span class="c1"># Exibição da tabela de pontos se solicitado (detalhes impressos apenas em verbose)</span>
     <span class="k">if</span> <span class="n">tabela</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Tabela de pontos de interpolação:&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot; i |   x[i]   |   y[i]   &quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;---|----------|----------&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tabela de pontos de interpolação:"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">" i |   x[i]   |   y[i]   "</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"---|----------|----------"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">max_grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)):</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Cálculo da interpolação</span>
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Cálculos detalhados do polinômio de Lagrange (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">):&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = &quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Cálculos detalhados do polinômio de Lagrange (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = "</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
     <span class="n">termos</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
@@ -1018,22 +1018,22 @@
         <span class="n">denominadores</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  Termo </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: y[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] * L</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    L</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = &quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">  Termo </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: y[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] * L</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    L</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = "</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">:</span>
                 <span class="c1"># Verificação de divisão por zero</span>
                 <span class="n">denominador</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
                 <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">denominador</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-15</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Divisão por zero detectada: x[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] - x[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">] = </span><span class="si">{</span><span class="n">denominador</span><span class="si">}</span><span class="s2">. &quot;</span>
-                                     <span class="sa">f</span><span class="s2">&quot;Pontos x duplicados ou muito próximos.&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Divisão por zero detectada: x[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] - x[</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">] = </span><span class="si">{</span><span class="n">denominador</span><span class="si">}</span><span class="s2">. "</span>
+                                     <span class="sa">f</span><span class="s2">"Pontos x duplicados ou muito próximos."</span><span class="p">)</span>
 
                 <span class="n">li</span> <span class="o">*=</span> <span class="p">(</span><span class="n">xp</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">])</span> <span class="o">/</span> <span class="n">denominador</span>
                 <span class="n">denominadores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">denominador</span><span class="p">)</span>
 
                 <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;((</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) / (</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">)) &quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"((</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">) / (</span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">)) "</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
 
         <span class="c1"># Cálculo do termo completo</span>
         <span class="n">termo</span> <span class="o">=</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">li</span>
@@ -1041,11 +1041,11 @@
         <span class="n">termos</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">termo</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;= </span><span class="si">{</span><span class="n">li</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    y[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] * L</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">li</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"= </span><span class="si">{</span><span class="n">li</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    y[</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">] * L</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">li</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">termo</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="s1">&#39; + &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">&#39;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">termos</span><span class="p">])</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">yp</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">P(</span><span class="si">{</span><span class="n">xp</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="s1">' + '</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1">'</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">termos</span><span class="p">])</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">yp</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># Geração do gráfico se solicitado</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">and</span> <span class="n">verbose</span><span class="p">:</span>
@@ -1056,8 +1056,8 @@
             <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 
             <span class="c1"># Plot dos pontos originais</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;ro-&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Pontos de interpolação&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'ro-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="s1">'Pontos de interpolação'</span><span class="p">)</span>
 
             <span class="c1"># Plot da curva interpolada</span>
             <span class="n">x_min</span><span class="p">,</span> <span class="n">x_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
@@ -1066,21 +1066,21 @@
             <span class="n">y_interp</span> <span class="o">=</span> <span class="p">[</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                                          <span class="n">tabela</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                        <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x_interp</span><span class="p">]</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">&#39;b-&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Polinômio interpolador (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Polinômio interpolador (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
 
             <span class="c1"># Destaque do ponto interpolado</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">yp</span><span class="p">],</span> <span class="s1">&#39;gx&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">yp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">yp</span><span class="p">],</span> <span class="s1">'gx'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">yp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
 
             <span class="c1"># Configurações do gráfico</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Interpolação de Lagrange (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Interpolação de Lagrange (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'bold'</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'-'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 
             <span class="c1"># Ajuste dos limites se necessário</span>
             <span class="n">y_min</span><span class="p">,</span> <span class="n">y_max</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y_interp</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">y_interp</span><span class="p">)</span>
@@ -1092,10 +1092,10 @@
 
         <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Aviso: Matplotlib não está instalado. Não foi possível gerar o gráfico.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Aviso: Matplotlib não está instalado. Não foi possível gerar o gráfico."</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Aviso: Erro ao gerar gráfico: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aviso: Erro ao gerar gráfico: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">yp</span></div>
 
@@ -1118,10 +1118,10 @@
         <span class="n">G</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">tabela</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;tabela&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">tabela</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'tabela'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">tabela</span> <span class="ow">and</span> <span class="n">verbose</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Dispositivo Prático de Lagrange:&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;i&#39;</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;x[i]&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;y[i]&#39;</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;L[i](xp)&#39;</span><span class="si">:</span><span class="s2">&gt;15</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Dispositivo Prático de Lagrange:"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'i'</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'x[i]'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'y[i]'</span><span class="si">:</span><span class="s2">&gt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'L[i](xp)'</span><span class="si">:</span><span class="s2">&gt;15</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
             <span class="n">numerador</span> <span class="o">=</span> <span class="mf">1.0</span>
             <span class="n">denominador</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -1130,7 +1130,7 @@
                     <span class="n">numerador</span> <span class="o">*=</span> <span class="p">(</span><span class="n">xp</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
                     <span class="n">denominador</span> <span class="o">*=</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
             <span class="n">Li</span> <span class="o">=</span> <span class="n">numerador</span> <span class="o">/</span> <span class="n">denominador</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2d&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"2d"</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_grau</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
         <span class="n">numerador</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -1144,30 +1144,30 @@
         <span class="n">resultado</span> <span class="o">+=</span> <span class="n">termo</span>
 
     <span class="k">if</span> <span class="n">verbose</span> <span class="ow">and</span> <span class="n">tabela</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Matriz G (x[i] - x[j], diagonal = xp - x[i]):&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Matriz G (x[i] - x[j], diagonal = xp - x[i]):"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">G</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[ &quot;</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">linha</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot; ]&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"[ "</span> <span class="o">+</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">linha</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" ]"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;grafico&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">grafico</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'grafico'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">grafico</span> <span class="ow">and</span> <span class="n">verbose</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s1">&#39;ro-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Pontos originais&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s1">'ro-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Pontos originais'</span><span class="p">)</span>
             <span class="n">x_interp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">100</span><span class="p">)</span>
             <span class="n">y_interp</span> <span class="o">=</span> <span class="p">[</span><span class="n">dispositivo_pratico_lagrange</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xi</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tabela</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">grafico</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">for</span> <span class="n">xi</span> <span class="ow">in</span> <span class="n">x_interp</span><span class="p">]</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">&#39;b-&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Interpolação grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">resultado</span><span class="p">],</span> <span class="s1">&#39;gx&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
-            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Dispositivo Prático de Lagrange (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_interp</span><span class="p">,</span> <span class="n">y_interp</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Interpolação grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xp</span><span class="p">],</span> <span class="p">[</span><span class="n">resultado</span><span class="p">],</span> <span class="s1">'gx'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">'Ponto interpolado (</span><span class="si">{</span><span class="n">xp</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">resultado</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'y'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Dispositivo Prático de Lagrange (grau </span><span class="si">{</span><span class="n">max_grau</span><span class="si">}</span><span class="s1">)'</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Matplotlib não disponível para plotar gráfico.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Matplotlib não disponível para plotar gráfico."</span><span class="p">)</span>
     
     <span class="k">return</span> <span class="n">resultado</span></div>
 
@@ -1176,16 +1176,16 @@
 <a class="viewcode-back" href="../../modules.html#codigos.interpolacoes.menu">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu</span><span class="p">():</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">================ MENU DE INTERPOLAÇÃO ================&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1. Polinômio de Lagrange&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2. Dispositivo Prático de Lagrange&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3. Polinômio de Newton (Diferenças Divididas)&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4. Polinômio Gregory-Newton Progressivo&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;0. Sair&quot;</span><span class="p">)</span>
-        <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Escolha uma opção: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">================ MENU DE INTERPOLAÇÃO ================"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"1. Polinômio de Lagrange"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"2. Dispositivo Prático de Lagrange"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"3. Polinômio de Newton (Diferenças Divididas)"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"4. Polinômio Gregory-Newton Progressivo"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"0. Sair"</span><span class="p">)</span>
+        <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Escolha uma opção: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Encerrando o programa...&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">'0'</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Encerrando o programa..."</span><span class="p">)</span>
             <span class="k">break</span>
         
         <span class="n">x_vals</span><span class="p">,</span> <span class="n">y_vals</span><span class="p">,</span> <span class="n">x_interp</span> <span class="o">=</span> <span class="n">dados_interpolacao</span><span class="p">()</span>
@@ -1193,43 +1193,43 @@
         <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x_vals</span><span class="p">)</span>
         <span class="n">max_grau</span> <span class="o">=</span> <span class="n">obter_max_grau</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">'1'</span><span class="p">:</span>
             <span class="n">resultado</span> <span class="o">=</span> <span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x_vals</span><span class="p">,</span> <span class="n">y_vals</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="n">max_grau</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">resultado</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">erro_trunc</span><span class="p">,</span> <span class="n">erro_real</span> <span class="o">=</span> <span class="n">perguntar_erro</span><span class="p">(</span><span class="n">x_vals</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span> <span class="n">resultado</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resultado final (Lagrange): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Resultado final (Lagrange): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">'2'</span><span class="p">:</span>
             <span class="n">resultado</span> <span class="o">=</span> <span class="n">dispositivo_pratico_lagrange</span><span class="p">(</span><span class="n">x_vals</span><span class="p">,</span> <span class="n">y_vals</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="n">max_grau</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">resultado</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">erro_trunc</span><span class="p">,</span> <span class="n">erro_real</span> <span class="o">=</span> <span class="n">perguntar_erro</span><span class="p">(</span><span class="n">x_vals</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span> <span class="n">resultado</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resultado final (Dispositivo Prático de Lagrange): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Resultado final (Dispositivo Prático de Lagrange): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">&#39;3&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">'3'</span><span class="p">:</span>
             <span class="n">tabela</span> <span class="o">=</span> <span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x_vals</span><span class="p">,</span> <span class="n">y_vals</span><span class="p">)</span>
             <span class="n">imprimir_tabela_diferencas_divididas</span><span class="p">(</span><span class="n">tabela</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="n">resultado</span> <span class="o">=</span> <span class="n">newton_dif_divididas</span><span class="p">(</span><span class="n">x_vals</span><span class="p">,</span> <span class="n">tabela</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="n">max_grau</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">resultado</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">erro_trunc</span><span class="p">,</span> <span class="n">erro_real</span> <span class="o">=</span> <span class="n">perguntar_erro</span><span class="p">(</span><span class="n">x_vals</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span> <span class="n">resultado</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resultado final (Newton Diferenças Divididas): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Resultado final (Newton Diferenças Divididas): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s1">'4'</span><span class="p">:</span>
             <span class="n">uniforme</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">verifica_espaçamento_uniforme</span><span class="p">(</span><span class="n">x_vals</span><span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">uniforme</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Os pontos x não têm espaçamento uniforme! Gregory-Newton requer x igualmente espaçados.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: Os pontos x não têm espaçamento uniforme! Gregory-Newton requer x igualmente espaçados."</span><span class="p">)</span>
                 <span class="k">continue</span>
             <span class="n">tabela</span> <span class="o">=</span> <span class="n">tabela_diferencas_finitas</span><span class="p">(</span><span class="n">y_vals</span><span class="p">)</span>
             <span class="n">imprimir_tabela_diferencas_finitas</span><span class="p">(</span><span class="n">tabela</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">resultado</span> <span class="o">=</span> <span class="n">gregory_newton_progressivo</span><span class="p">(</span><span class="n">x_vals</span><span class="p">,</span> <span class="n">y_vals</span><span class="p">,</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="n">max_grau</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">resultado</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">erro_trunc</span><span class="p">,</span> <span class="n">erro_real</span> <span class="o">=</span> <span class="n">perguntar_erro</span><span class="p">(</span><span class="n">x_vals</span><span class="p">[:</span><span class="n">max_grau</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">x_interp</span><span class="p">,</span> <span class="n">max_grau</span><span class="p">,</span> <span class="n">resultado</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Resultado final (Gregory-Newton Progressivo): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Resultado final (Gregory-Newton Progressivo): </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Opção inválida, tente novamente.&quot;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Opção inválida, tente novamente."</span><span class="p">)</span></div>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">menu</span><span class="p">()</span>
 </pre></div>
 

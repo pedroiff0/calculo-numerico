@@ -98,30 +98,30 @@
 <p>Testes para o módulo <cite>codigos.bases</cite>.</p>
 <p>Valida conversões entre representações numéricas: binário, decimal e hexadecimal.</p>
 <p>Conteúdo dos testes:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="sd">&quot;&quot;&quot;Testes para o módulo `codigos.bases`.</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="sd">"""Testes para o módulo `codigos.bases`.</span>
 <span class="linenos"> 2</span>
 <span class="linenos"> 3</span><span class="sd">Valida conversões entre representações numéricas: binário, decimal e hexadecimal.</span>
-<span class="linenos"> 4</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span><span class="sd">"""</span>
 <span class="linenos"> 5</span>
 <span class="linenos"> 6</span><span class="kn">from</span><span class="w"> </span><span class="nn">codigos</span><span class="w"> </span><span class="kn">import</span> <span class="n">bases</span>
 <span class="linenos"> 7</span>
 <span class="linenos"> 8</span>
 <span class="linenos"> 9</span><span class="k">def</span><span class="w"> </span><span class="nf">test_binario_decimal_roundtrip</span><span class="p">():</span>
-<span class="linenos">10</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Valida a conversão binário -&gt; decimal e decimal -&gt; binário.&quot;&quot;&quot;</span>
-<span class="linenos">11</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">binario_para_decimal</span><span class="p">(</span><span class="s1">&#39;1011&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">11</span>
-<span class="linenos">12</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">decimal_para_binario</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;1011&#39;</span>
+<span class="linenos">10</span><span class="w">    </span><span class="sd">"""Valida a conversão binário -&gt; decimal e decimal -&gt; binário."""</span>
+<span class="linenos">11</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">binario_para_decimal</span><span class="p">(</span><span class="s1">'1011'</span><span class="p">)</span> <span class="o">==</span> <span class="mi">11</span>
+<span class="linenos">12</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">decimal_para_binario</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1011'</span>
 <span class="linenos">13</span>
 <span class="linenos">14</span>
 <span class="linenos">15</span><span class="k">def</span><span class="w"> </span><span class="nf">test_hexadecimal_roundtrip</span><span class="p">():</span>
-<span class="linenos">16</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Valida a conversão decimal -&gt; hexadecimal e hexadecimal -&gt; decimal.&quot;&quot;&quot;</span>
-<span class="linenos">17</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">decimal_para_hexadecimal</span><span class="p">(</span><span class="mi">254</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;FE&#39;</span>
-<span class="linenos">18</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">hexadecimal_para_decimal</span><span class="p">(</span><span class="s1">&#39;FE&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="mi">254</span>
+<span class="linenos">16</span><span class="w">    </span><span class="sd">"""Valida a conversão decimal -&gt; hexadecimal e hexadecimal -&gt; decimal."""</span>
+<span class="linenos">17</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">decimal_para_hexadecimal</span><span class="p">(</span><span class="mi">254</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'FE'</span>
+<span class="linenos">18</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">hexadecimal_para_decimal</span><span class="p">(</span><span class="s1">'FE'</span><span class="p">)</span> <span class="o">==</span> <span class="mi">254</span>
 <span class="linenos">19</span>
 <span class="linenos">20</span>
 <span class="linenos">21</span><span class="k">def</span><span class="w"> </span><span class="nf">test_binario_hexadecimal</span><span class="p">():</span>
-<span class="linenos">22</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Valida a conversão direta binário &lt;-&gt; hexadecimal.&quot;&quot;&quot;</span>
-<span class="linenos">23</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">binario_para_hexadecimal</span><span class="p">(</span><span class="s1">&#39;1111&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;F&#39;</span>
-<span class="linenos">24</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">hexadecimal_para_binario</span><span class="p">(</span><span class="s1">&#39;F&#39;</span><span class="p">)</span> <span class="o">==</span> <span class="s1">&#39;1111&#39;</span>
+<span class="linenos">22</span><span class="w">    </span><span class="sd">"""Valida a conversão direta binário &lt;-&gt; hexadecimal."""</span>
+<span class="linenos">23</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">binario_para_hexadecimal</span><span class="p">(</span><span class="s1">'1111'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'F'</span>
+<span class="linenos">24</span>    <span class="k">assert</span> <span class="n">bases</span><span class="o">.</span><span class="n">hexadecimal_para_binario</span><span class="p">(</span><span class="s1">'F'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'1111'</span>
 </pre></div>
 </div>
 <p>Resumo das funções de teste:</p>

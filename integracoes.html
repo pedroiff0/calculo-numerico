@@ -273,15 +273,15 @@ Retorna (None, None, None, None) em caso de erro de parsing.</p>
 </section>
 <section id="exemplo-de-uso">
 <h2>Exemplo de Uso<a class="headerlink" href="#exemplo-de-uso" title="Link para este cabeçalho"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="sd">&quot;&quot;&quot;Exemplo: integrações numéricas simples&quot;&quot;&quot;</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="sd">"""Exemplo: integrações numéricas simples"""</span>
 <span class="linenos">2</span><span class="kn">from</span><span class="w"> </span><span class="nn">codigos</span><span class="w"> </span><span class="kn">import</span> <span class="n">integracoes</span> <span class="k">as</span> <span class="n">ig</span>
 <span class="linenos">3</span>
-<span class="linenos">4</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="linenos">4</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <span class="linenos">5</span>    <span class="c1"># Evita prompts interativos; usa newton_cotes simples (não composta) para exemplos não interativos</span>
-<span class="linenos">6</span>    <span class="n">res_trap</span> <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">newton_cotes</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="linenos">7</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Trapézio (x) [0,1] -&gt;&#39;</span><span class="p">,</span> <span class="n">res_trap</span><span class="p">)</span>
-<span class="linenos">8</span>    <span class="n">res_simp</span> <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">newton_cotes</span><span class="p">(</span><span class="s1">&#39;x**2&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="linenos">9</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Simpson 1/3 (x**2) [0,1] -&gt;&#39;</span><span class="p">,</span> <span class="n">res_simp</span><span class="p">)</span>
+<span class="linenos">6</span>    <span class="n">res_trap</span> <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">newton_cotes</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">7</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Trapézio (x) [0,1] -&gt;'</span><span class="p">,</span> <span class="n">res_trap</span><span class="p">)</span>
+<span class="linenos">8</span>    <span class="n">res_simp</span> <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">newton_cotes</span><span class="p">(</span><span class="s1">'x**2'</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="linenos">9</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">'Simpson 1/3 (x**2) [0,1] -&gt;'</span><span class="p">,</span> <span class="n">res_simp</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

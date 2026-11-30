@@ -80,7 +80,7 @@
            <div itemprop="articleBody">
              
   <h1>Código-fonte para codigos.bases</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""</span>
 <span class="sd">Módulo para conversões entre sistemas de numeração.</span>
 
 <span class="sd">Este módulo implementa funções para conversão entre diferentes bases</span>
@@ -88,39 +88,39 @@
 
 <span class="sd">Author: Pedro Henrique Rocha de Andrade</span>
 <span class="sd">Date: Dezembro 2025</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <div class="viewcode-block" id="dados">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.dados">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dados</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Menu interativo para operações de conversão de bases.&quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Conversor de Bases ===&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1 - Binário para Decimal&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2 - Decimal para Binário&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3 - Binário para Hexadecimal&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4 - Hexadecimal para Binário&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5 - Decimal para Hexadecimal&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;6 - Hexadecimal para Decimal&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;0 - Sair&quot;</span><span class="p">)</span>
-    <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Escolha a conversão desejada: &quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Menu interativo para operações de conversão de bases."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Conversor de Bases ==="</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"1 - Binário para Decimal"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"2 - Decimal para Binário"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"3 - Binário para Hexadecimal"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"4 - Hexadecimal para Binário"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"5 - Decimal para Hexadecimal"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"6 - Hexadecimal para Decimal"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"0 - Sair"</span><span class="p">)</span>
+    <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Escolha a conversão desejada: "</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">opcao</span></div>
 
 
 <div class="viewcode-block" id="binario_para_decimal">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.binario_para_decimal">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">binario_para_decimal</span><span class="p">(</span><span class="n">string_binaria</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converte uma string binária para inteiro decimal.</span>
+<span class="w">    </span><span class="sd">"""Converte uma string binária para inteiro decimal.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    string_binaria : str</span>
-<span class="sd">        Representação binária (ex.: ``&#39;1011&#39;``).</span>
+<span class="sd">        Representação binária (ex.: ``'1011'``).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    int</span>
 <span class="sd">        Valor decimal correspondente.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">decimal</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">digito</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">string_binaria</span><span class="p">)):</span>
         <span class="n">decimal</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">digito</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">i</span><span class="p">)</span>
@@ -130,7 +130,7 @@
 <div class="viewcode-block" id="decimal_para_binario">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.decimal_para_binario">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">decimal_para_binario</span><span class="p">(</span><span class="n">numero_decimal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converte um inteiro decimal para sua representação binária em string.</span>
+<span class="w">    </span><span class="sd">"""Converte um inteiro decimal para sua representação binária em string.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -140,16 +140,16 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
-<span class="sd">        Representação binária (ex.: ``&#39;1011&#39;``).</span>
+<span class="sd">        Representação binária (ex.: ``'1011'``).</span>
 
 <span class="sd">    Exemplos</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; decimal_para_binario(11)</span>
-<span class="sd">    &#39;1011&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    '1011'</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">numero_decimal</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;0&quot;</span>
-    <span class="n">binario</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">"0"</span>
+    <span class="n">binario</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="k">while</span> <span class="n">numero_decimal</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">binario</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">numero_decimal</span> <span class="o">%</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">binario</span>
         <span class="n">numero_decimal</span> <span class="o">=</span> <span class="n">numero_decimal</span> <span class="o">//</span> <span class="mi">2</span>
@@ -159,7 +159,7 @@
 <div class="viewcode-block" id="decimal_para_hexadecimal">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.decimal_para_hexadecimal">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">decimal_para_hexadecimal</span><span class="p">(</span><span class="n">numero_decimal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converte um inteiro decimal para representação hexadecimal (maiúscula).</span>
+<span class="w">    </span><span class="sd">"""Converte um inteiro decimal para representação hexadecimal (maiúscula).</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -169,17 +169,17 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
-<span class="sd">        Representação hexadecimal (ex.: ``&#39;FE&#39;``).</span>
+<span class="sd">        Representação hexadecimal (ex.: ``'FE'``).</span>
 
 <span class="sd">    Exemplos</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; decimal_para_hexadecimal(254)</span>
-<span class="sd">    &#39;FE&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    'FE'</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">numero_decimal</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">&quot;0&quot;</span>
-    <span class="n">digitos</span> <span class="o">=</span> <span class="s2">&quot;0123456789ABCDEF&quot;</span>
-    <span class="n">hexa</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">"0"</span>
+    <span class="n">digitos</span> <span class="o">=</span> <span class="s2">"0123456789ABCDEF"</span>
+    <span class="n">hexa</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="k">while</span> <span class="n">numero_decimal</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">hexa</span> <span class="o">=</span> <span class="n">digitos</span><span class="p">[</span><span class="n">numero_decimal</span> <span class="o">%</span> <span class="mi">16</span><span class="p">]</span> <span class="o">+</span> <span class="n">hexa</span>
         <span class="n">numero_decimal</span> <span class="o">=</span> <span class="n">numero_decimal</span> <span class="o">//</span> <span class="mi">16</span>
@@ -189,12 +189,12 @@
 <div class="viewcode-block" id="hexadecimal_para_decimal">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.hexadecimal_para_decimal">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hexadecimal_para_decimal</span><span class="p">(</span><span class="n">string_hexadecimal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converte uma string hexadecimal (base 16) para inteiro decimal.</span>
+<span class="w">    </span><span class="sd">"""Converte uma string hexadecimal (base 16) para inteiro decimal.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    string_hexadecimal : str</span>
-<span class="sd">        Representação hexadecimal (ex.: ``&#39;FE&#39;``).</span>
+<span class="sd">        Representação hexadecimal (ex.: ``'FE'``).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -203,11 +203,11 @@
 
 <span class="sd">    Exemplos</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; hexadecimal_para_decimal(&#39;FE&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; hexadecimal_para_decimal('FE')</span>
 <span class="sd">    254</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">string_hexadecimal</span> <span class="o">=</span> <span class="n">string_hexadecimal</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-    <span class="n">digitos</span> <span class="o">=</span> <span class="s2">&quot;0123456789ABCDEF&quot;</span>
+    <span class="n">digitos</span> <span class="o">=</span> <span class="s2">"0123456789ABCDEF"</span>
     <span class="n">decimal</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">digito</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">string_hexadecimal</span><span class="p">)):</span>
         <span class="n">valor</span> <span class="o">=</span> <span class="n">digitos</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">digito</span><span class="p">)</span>
@@ -218,7 +218,7 @@
 <div class="viewcode-block" id="binario_para_hexadecimal">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.binario_para_hexadecimal">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">binario_para_hexadecimal</span><span class="p">(</span><span class="n">string_binaria</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converte uma string binária para representação hexadecimal.</span>
+<span class="w">    </span><span class="sd">"""Converte uma string binária para representação hexadecimal.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -232,9 +232,9 @@
 
 <span class="sd">    Exemplos</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; binario_para_hexadecimal(&#39;1111&#39;)</span>
-<span class="sd">    &#39;F&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; binario_para_hexadecimal('1111')</span>
+<span class="sd">    'F'</span>
+<span class="sd">    """</span>
     <span class="n">decimal</span> <span class="o">=</span> <span class="n">binario_para_decimal</span><span class="p">(</span><span class="n">string_binaria</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">decimal_para_hexadecimal</span><span class="p">(</span><span class="n">decimal</span><span class="p">)</span></div>
 
@@ -242,23 +242,23 @@
 <div class="viewcode-block" id="hexadecimal_para_binario">
 <a class="viewcode-back" href="../../modules.html#codigos.bases.hexadecimal_para_binario">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hexadecimal_para_binario</span><span class="p">(</span><span class="n">string_hexadecimal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converte uma string hexadecimal para representação binária.</span>
+<span class="w">    </span><span class="sd">"""Converte uma string hexadecimal para representação binária.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    string_hexadecimal : str</span>
-<span class="sd">        Representação hexadecimal (ex.: ``&#39;F&#39;``).</span>
+<span class="sd">        Representação hexadecimal (ex.: ``'F'``).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    str</span>
-<span class="sd">        Representação binária (ex.: ``&#39;1111&#39;``).</span>
+<span class="sd">        Representação binária (ex.: ``'1111'``).</span>
 
 <span class="sd">    Exemplos</span>
 <span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; hexadecimal_para_binario(&#39;F&#39;)</span>
-<span class="sd">    &#39;1111&#39;</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    &gt;&gt;&gt; hexadecimal_para_binario('F')</span>
+<span class="sd">    '1111'</span>
+<span class="sd">    """</span>
     <span class="n">decimal</span> <span class="o">=</span> <span class="n">hexadecimal_para_decimal</span><span class="p">(</span><span class="n">string_hexadecimal</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">decimal_para_binario</span><span class="p">(</span><span class="n">decimal</span><span class="p">)</span></div>
 
@@ -268,38 +268,38 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">escolha</span> <span class="o">=</span> <span class="n">dados</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Encerrando...&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">'0'</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Encerrando..."</span><span class="p">)</span>
             <span class="k">break</span>
-        <span class="k">elif</span> <span class="n">escolha</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;3&#39;</span><span class="p">]:</span>
-            <span class="n">valor</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Digite o valor binário: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">escolha</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'1'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">]:</span>
+            <span class="n">valor</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Digite o valor binário: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">'1'</span><span class="p">:</span>
                 <span class="n">resultado</span> <span class="o">=</span> <span class="n">binario_para_decimal</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Binário para Decimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Binário para Decimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">resultado</span> <span class="o">=</span> <span class="n">binario_para_hexadecimal</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Binário para Hexadecimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">escolha</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;2&#39;</span><span class="p">,</span> <span class="s1">&#39;5&#39;</span><span class="p">]:</span>
-            <span class="n">valor</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Digite o valor decimal: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
-            <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Binário para Hexadecimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">escolha</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'2'</span><span class="p">,</span> <span class="s1">'5'</span><span class="p">]:</span>
+            <span class="n">valor</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Digite o valor decimal: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">'2'</span><span class="p">:</span>
                 <span class="n">resultado</span> <span class="o">=</span> <span class="n">decimal_para_binario</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Decimal para Binário: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Decimal para Binário: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">resultado</span> <span class="o">=</span> <span class="n">decimal_para_hexadecimal</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Decimal para Hexadecimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">escolha</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;4&#39;</span><span class="p">,</span> <span class="s1">&#39;6&#39;</span><span class="p">]:</span>
-            <span class="n">valor</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Digite o valor hexadecimal: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Decimal para Hexadecimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">escolha</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'4'</span><span class="p">,</span> <span class="s1">'6'</span><span class="p">]:</span>
+            <span class="n">valor</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Digite o valor hexadecimal: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">escolha</span> <span class="o">==</span> <span class="s1">'4'</span><span class="p">:</span>
                 <span class="n">resultado</span> <span class="o">=</span> <span class="n">hexadecimal_para_binario</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hexadecimal para Binário: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hexadecimal para Binário: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">resultado</span> <span class="o">=</span> <span class="n">hexadecimal_para_decimal</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hexadecimal para Decimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hexadecimal para Decimal: </span><span class="si">{</span><span class="n">resultado</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Opção inválida. Tente novamente.&quot;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Opção inválida. Tente novamente."</span><span class="p">)</span></div>
 
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </pre></div>
 

@@ -103,7 +103,7 @@
 - Estimativa de erro e verificação de espaçamento
 - Comportamentos de verbose/tabela/gráfico e validação de entradas</p>
 <p>Conteúdo dos testes:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="sd">&quot;&quot;&quot;Testes para `codigos.interpolacoes`.</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="sd">"""Testes para `codigos.interpolacoes`.</span>
 <span class="linenos">  2</span>
 <span class="linenos">  3</span><span class="sd">Cobre:</span>
 <span class="linenos">  4</span><span class="sd">- Cálculo de diferenças divididas e avaliação de Newton</span>
@@ -111,17 +111,17 @@
 <span class="linenos">  6</span><span class="sd">- Método de diferenças finitas de Gregory-Newton</span>
 <span class="linenos">  7</span><span class="sd">- Estimativa de erro e verificação de espaçamento</span>
 <span class="linenos">  8</span><span class="sd">- Comportamentos de verbose/tabela/gráfico e validação de entradas</span>
-<span class="linenos">  9</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos">  9</span><span class="sd">"""</span>
 <span class="linenos"> 10</span>
 <span class="linenos"> 11</span><span class="kn">from</span><span class="w"> </span><span class="nn">codigos</span><span class="w"> </span><span class="kn">import</span> <span class="n">interpolacoes</span>
 <span class="linenos"> 12</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="linenos"> 13</span>
 <span class="linenos"> 14</span><span class="k">def</span><span class="w"> </span><span class="nf">test_tabela_diferencas_divididas_and_newton</span><span class="p">():</span>
-<span class="linenos"> 15</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica a tabela de diferenças divididas e avaliação de Newton.</span>
+<span class="linenos"> 15</span><span class="w">    </span><span class="sd">"""Verifica a tabela de diferenças divididas e avaliação de Newton.</span>
 <span class="linenos"> 16</span>
 <span class="linenos"> 17</span><span class="sd">    - Confirma primeira linha da tabela igual a y e que a avaliação em 1.5</span>
 <span class="linenos"> 18</span><span class="sd">      produz o valor esperado 2.25.</span>
-<span class="linenos"> 19</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 19</span><span class="sd">    """</span>
 <span class="linenos"> 20</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos"> 21</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos"> 22</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -132,10 +132,10 @@
 <span class="linenos"> 27</span>
 <span class="linenos"> 28</span>
 <span class="linenos"> 29</span><span class="k">def</span><span class="w"> </span><span class="nf">test_lagrange_interpol</span><span class="p">():</span>
-<span class="linenos"> 30</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica a interpolação por Lagrange em um ponto simples.</span>
+<span class="linenos"> 30</span><span class="w">    </span><span class="sd">"""Verifica a interpolação por Lagrange em um ponto simples.</span>
 <span class="linenos"> 31</span>
 <span class="linenos"> 32</span><span class="sd">    - Usa pontos [0,1,2] e valida que p(1.5) ≈ 2.25.</span>
-<span class="linenos"> 33</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 33</span><span class="sd">    """</span>
 <span class="linenos"> 34</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos"> 35</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos"> 36</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
@@ -143,7 +143,7 @@
 <span class="linenos"> 38</span>
 <span class="linenos"> 39</span>
 <span class="linenos"> 40</span><span class="k">def</span><span class="w"> </span><span class="nf">test_tabela_diferencas_finitas_and_gregory</span><span class="p">():</span>
-<span class="linenos"> 41</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica diferenças finitas e interpolação Gregory-Newton progressiva.&quot;&quot;&quot;</span>
+<span class="linenos"> 41</span><span class="w">    </span><span class="sd">"""Verifica diferenças finitas e interpolação Gregory-Newton progressiva."""</span>
 <span class="linenos"> 42</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos"> 43</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos"> 44</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_finitas</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
@@ -155,7 +155,7 @@
 <span class="linenos"> 50</span>
 <span class="linenos"> 51</span>
 <span class="linenos"> 52</span><span class="k">def</span><span class="w"> </span><span class="nf">test_dispositivo_pratico_lagrange</span><span class="p">():</span>
-<span class="linenos"> 53</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Valida o &#39;dispositivo prático&#39; de Lagrange com dados sintéticos.&quot;&quot;&quot;</span>
+<span class="linenos"> 53</span><span class="w">    </span><span class="sd">"""Valida o 'dispositivo prático' de Lagrange com dados sintéticos."""</span>
 <span class="linenos"> 54</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos"> 55</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos"> 56</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">dispositivo_pratico_lagrange</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
@@ -163,20 +163,20 @@
 <span class="linenos"> 58</span>
 <span class="linenos"> 59</span>
 <span class="linenos"> 60</span><span class="k">def</span><span class="w"> </span><span class="nf">test_verifica_espaçamento_uniforme_and_calcular_erro</span><span class="p">():</span>
-<span class="linenos"> 61</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa verificação de espaçamento uniforme e estimativa de erro.</span>
+<span class="linenos"> 61</span><span class="w">    </span><span class="sd">"""Testa verificação de espaçamento uniforme e estimativa de erro.</span>
 <span class="linenos"> 62</span>
 <span class="linenos"> 63</span><span class="sd">    - Verifica que h=1.0 e que a estimativa de erro para f(x)=x^2 é nula</span>
 <span class="linenos"> 64</span><span class="sd">      no caso exato usado aqui.</span>
-<span class="linenos"> 65</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos"> 65</span><span class="sd">    """</span>
 <span class="linenos"> 66</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos"> 67</span>    <span class="n">ok</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">verifica_espaçamento_uniforme</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 <span class="linenos"> 68</span>    <span class="k">assert</span> <span class="n">ok</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
-<span class="linenos"> 69</span>    <span class="n">erro_trunc</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">calcular_erro</span><span class="p">(</span><span class="s1">&#39;x**2&#39;</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">2.25</span><span class="p">)</span>
+<span class="linenos"> 69</span>    <span class="n">erro_trunc</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">calcular_erro</span><span class="p">(</span><span class="s1">'x**2'</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">2.25</span><span class="p">)</span>
 <span class="linenos"> 70</span>    <span class="k">assert</span> <span class="n">erro_trunc</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">erro_trunc</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
 <span class="linenos"> 71</span>
 <span class="linenos"> 72</span>
 <span class="linenos"> 73</span><span class="k">def</span><span class="w"> </span><span class="nf">test_lagrange_real_data_1</span><span class="p">():</span>
-<span class="linenos"> 74</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa interpolação de Lagrange com dados reais do exemplo do menu&quot;&quot;&quot;</span>
+<span class="linenos"> 74</span><span class="w">    </span><span class="sd">"""Testa interpolação de Lagrange com dados reais do exemplo do menu"""</span>
 <span class="linenos"> 75</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">]</span>
 <span class="linenos"> 76</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.262</span><span class="p">,</span> <span class="mf">0.588</span><span class="p">]</span>
 <span class="linenos"> 77</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">)</span>
@@ -184,7 +184,7 @@
 <span class="linenos"> 79</span>
 <span class="linenos"> 80</span>
 <span class="linenos"> 81</span><span class="k">def</span><span class="w"> </span><span class="nf">test_newton_real_data_1</span><span class="p">():</span>
-<span class="linenos"> 82</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa interpolação de Newton com dados reais do exemplo do menu&quot;&quot;&quot;</span>
+<span class="linenos"> 82</span><span class="w">    </span><span class="sd">"""Testa interpolação de Newton com dados reais do exemplo do menu"""</span>
 <span class="linenos"> 83</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">]</span>
 <span class="linenos"> 84</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.262</span><span class="p">,</span> <span class="mf">0.588</span><span class="p">]</span>
 <span class="linenos"> 85</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -193,7 +193,7 @@
 <span class="linenos"> 88</span>
 <span class="linenos"> 89</span>
 <span class="linenos"> 90</span><span class="k">def</span><span class="w"> </span><span class="nf">test_dispositivo_pratico_lagrange_real_data</span><span class="p">():</span>
-<span class="linenos"> 91</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa dispositivo prático de Lagrange com dados de temperatura&quot;&quot;&quot;</span>
+<span class="linenos"> 91</span><span class="w">    </span><span class="sd">"""Testa dispositivo prático de Lagrange com dados de temperatura"""</span>
 <span class="linenos"> 92</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span>
 <span class="linenos"> 93</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">85.0</span><span class="p">,</span> <span class="mf">88.0</span><span class="p">,</span> <span class="mf">92.0</span><span class="p">]</span>
 <span class="linenos"> 94</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">dispositivo_pratico_lagrange</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>
@@ -201,7 +201,7 @@
 <span class="linenos"> 96</span>
 <span class="linenos"> 97</span>
 <span class="linenos"> 98</span><span class="k">def</span><span class="w"> </span><span class="nf">test_newton_real_data_2</span><span class="p">():</span>
-<span class="linenos"> 99</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa Newton com 4 pontos&quot;&quot;&quot;</span>
+<span class="linenos"> 99</span><span class="w">    </span><span class="sd">"""Testa Newton com 4 pontos"""</span>
 <span class="linenos">100</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
 <span class="linenos">101</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.482</span><span class="p">,</span> <span class="mf">9.488</span><span class="p">,</span> <span class="mf">20.086</span><span class="p">]</span>
 <span class="linenos">102</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -210,7 +210,7 @@
 <span class="linenos">105</span>
 <span class="linenos">106</span>
 <span class="linenos">107</span><span class="k">def</span><span class="w"> </span><span class="nf">test_lagrange_real_data_2</span><span class="p">():</span>
-<span class="linenos">108</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa Lagrange com dados de pressão&quot;&quot;&quot;</span>
+<span class="linenos">108</span><span class="w">    </span><span class="sd">"""Testa Lagrange com dados de pressão"""</span>
 <span class="linenos">109</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">55.0</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">,</span> <span class="mf">85.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">]</span>
 <span class="linenos">110</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">14.08</span><span class="p">,</span> <span class="mf">13.56</span><span class="p">,</span> <span class="mf">13.28</span><span class="p">,</span> <span class="mf">12.27</span><span class="p">]</span>
 <span class="linenos">111</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">)</span>
@@ -218,7 +218,7 @@
 <span class="linenos">113</span>
 <span class="linenos">114</span>
 <span class="linenos">115</span><span class="k">def</span><span class="w"> </span><span class="nf">test_lagrange_real_data_3</span><span class="p">():</span>
-<span class="linenos">116</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa Lagrange com outro conjunto de dados de pressão&quot;&quot;&quot;</span>
+<span class="linenos">116</span><span class="w">    </span><span class="sd">"""Testa Lagrange com outro conjunto de dados de pressão"""</span>
 <span class="linenos">117</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">85.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">115.0</span><span class="p">,</span> <span class="mf">130.0</span><span class="p">]</span>
 <span class="linenos">118</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">13.28</span><span class="p">,</span> <span class="mf">12.27</span><span class="p">,</span> <span class="mf">11.30</span><span class="p">,</span> <span class="mf">10.40</span><span class="p">]</span>
 <span class="linenos">119</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">)</span>
@@ -226,7 +226,7 @@
 <span class="linenos">121</span>
 <span class="linenos">122</span>
 <span class="linenos">123</span><span class="k">def</span><span class="w"> </span><span class="nf">test_newton_real_data_3</span><span class="p">():</span>
-<span class="linenos">124</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa Newton com valores de x decrescentes&quot;&quot;&quot;</span>
+<span class="linenos">124</span><span class="w">    </span><span class="sd">"""Testa Newton com valores de x decrescentes"""</span>
 <span class="linenos">125</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1000.0</span><span class="p">,</span> <span class="mf">750.0</span><span class="p">,</span> <span class="mf">500.0</span><span class="p">]</span>
 <span class="linenos">126</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">15.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">]</span>
 <span class="linenos">127</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -235,7 +235,7 @@
 <span class="linenos">130</span>
 <span class="linenos">131</span>
 <span class="linenos">132</span><span class="k">def</span><span class="w"> </span><span class="nf">test_max_grau_limitation</span><span class="p">():</span>
-<span class="linenos">133</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Garante que o parâmetro max_grau limita o grau do polinômio&quot;&quot;&quot;</span>
+<span class="linenos">133</span><span class="w">    </span><span class="sd">"""Garante que o parâmetro max_grau limita o grau do polinômio"""</span>
 <span class="linenos">134</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">]</span>
 <span class="linenos">135</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">]</span>
 <span class="linenos">136</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">max_grau</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -243,7 +243,7 @@
 <span class="linenos">138</span>
 <span class="linenos">139</span>
 <span class="linenos">140</span><span class="k">def</span><span class="w"> </span><span class="nf">test_gregory_newton_real_data</span><span class="p">():</span>
-<span class="linenos">141</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Testa Gregory-Newton com dados igualmente espaçados&quot;&quot;&quot;</span>
+<span class="linenos">141</span><span class="w">    </span><span class="sd">"""Testa Gregory-Newton com dados igualmente espaçados"""</span>
 <span class="linenos">142</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">]</span>
 <span class="linenos">143</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.648721</span><span class="p">,</span> <span class="mf">2.718282</span><span class="p">,</span> <span class="mf">4.481689</span><span class="p">]</span>
 <span class="linenos">144</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">gregory_newton_progressivo</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">)</span>
@@ -252,37 +252,37 @@
 <span class="linenos">147</span>
 <span class="linenos">148</span>
 <span class="linenos">149</span><span class="k">def</span><span class="w"> </span><span class="nf">test_input_validation_errors</span><span class="p">():</span>
-<span class="linenos">150</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica que validação de entradas levanta erros apropriados&quot;&quot;&quot;</span>
+<span class="linenos">150</span><span class="w">    </span><span class="sd">"""Verifica que validação de entradas levanta erros apropriados"""</span>
 <span class="linenos">151</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="linenos">152</span>    
-<span class="linenos">153</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">&quot;x e y devem ter o mesmo comprimento&quot;</span><span class="p">):</span>
+<span class="linenos">153</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"x e y devem ter o mesmo comprimento"</span><span class="p">):</span>
 <span class="linenos">154</span>        <span class="n">interpolacoes</span><span class="o">.</span><span class="n">_validate_interpolation_inputs</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="linenos">155</span>    
-<span class="linenos">156</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">&quot;Os pontos x devem ser únicos&quot;</span><span class="p">):</span>
+<span class="linenos">156</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"Os pontos x devem ser únicos"</span><span class="p">):</span>
 <span class="linenos">157</span>        <span class="n">interpolacoes</span><span class="o">.</span><span class="n">_validate_interpolation_inputs</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="linenos">158</span>    
-<span class="linenos">159</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">&quot;São necessários pelo menos 2 pontos para interpolação&quot;</span><span class="p">):</span>
+<span class="linenos">159</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"São necessários pelo menos 2 pontos para interpolação"</span><span class="p">):</span>
 <span class="linenos">160</span>        <span class="n">interpolacoes</span><span class="o">.</span><span class="n">_validate_interpolation_inputs</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 <span class="linenos">161</span>
 <span class="linenos">162</span>
 <span class="linenos">163</span><span class="k">def</span><span class="w"> </span><span class="nf">test_verbose_output</span><span class="p">(</span><span class="n">capsys</span><span class="p">):</span>
-<span class="linenos">164</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica que verbose=False não produz saída e verbose=True produz saída&quot;&quot;&quot;</span>
+<span class="linenos">164</span><span class="w">    </span><span class="sd">"""Verifica que verbose=False não produz saída e verbose=True produz saída"""</span>
 <span class="linenos">165</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos">166</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos">167</span>    
 <span class="linenos">168</span>    <span class="n">val_silent</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="linenos">169</span>    <span class="n">captured</span> <span class="o">=</span> <span class="n">capsys</span><span class="o">.</span><span class="n">readouterr</span><span class="p">()</span>
-<span class="linenos">170</span>    <span class="k">assert</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos">170</span>    <span class="k">assert</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="o">==</span> <span class="s2">""</span>
 <span class="linenos">171</span>    
 <span class="linenos">172</span>    <span class="n">val_verbose</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">lagrange_interpol</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos">173</span>    <span class="n">captured</span> <span class="o">=</span> <span class="n">capsys</span><span class="o">.</span><span class="n">readouterr</span><span class="p">()</span>
-<span class="linenos">174</span>    <span class="k">assert</span> <span class="s2">&quot;Lagrange&quot;</span> <span class="ow">in</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">captured</span><span class="o">.</span><span class="n">out</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="linenos">174</span>    <span class="k">assert</span> <span class="s2">"Lagrange"</span> <span class="ow">in</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">captured</span><span class="o">.</span><span class="n">out</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
 <span class="linenos">175</span>    
 <span class="linenos">176</span>    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">val_silent</span> <span class="o">-</span> <span class="n">val_verbose</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
 <span class="linenos">177</span>
 <span class="linenos">178</span>
 <span class="linenos">179</span><span class="k">def</span><span class="w"> </span><span class="nf">test_lagrange_verbose_detailed_output</span><span class="p">(</span><span class="n">capsys</span><span class="p">):</span>
-<span class="linenos">180</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica saída detalhada em verbose para interpolação de Lagrange&quot;&quot;&quot;</span>
+<span class="linenos">180</span><span class="w">    </span><span class="sd">"""Verifica saída detalhada em verbose para interpolação de Lagrange"""</span>
 <span class="linenos">181</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">]</span>
 <span class="linenos">182</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.262</span><span class="p">,</span> <span class="mf">0.588</span><span class="p">]</span>
 <span class="linenos">183</span>    
@@ -291,7 +291,7 @@
 <span class="linenos">186</span>
 <span class="linenos">187</span>
 <span class="linenos">188</span><span class="k">def</span><span class="w"> </span><span class="nf">test_newton_verbose_detailed_output</span><span class="p">(</span><span class="n">capsys</span><span class="p">):</span>
-<span class="linenos">189</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica saída detalhada em verbose para interpolação de Newton&quot;&quot;&quot;</span>
+<span class="linenos">189</span><span class="w">    </span><span class="sd">"""Verifica saída detalhada em verbose para interpolação de Newton"""</span>
 <span class="linenos">190</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">]</span>
 <span class="linenos">191</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.262</span><span class="p">,</span> <span class="mf">0.588</span><span class="p">]</span>
 <span class="linenos">192</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
@@ -300,7 +300,7 @@
 <span class="linenos">195</span>    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="mf">0.33826666666666655</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-10</span>
 <span class="linenos">196</span>
 <span class="linenos">197</span><span class="k">def</span><span class="w"> </span><span class="nf">test_numpy_array_inputs</span><span class="p">():</span>
-<span class="linenos">198</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Verifica que as funções aceitam arrays numpy como entrada&quot;&quot;&quot;</span>
+<span class="linenos">198</span><span class="w">    </span><span class="sd">"""Verifica que as funções aceitam arrays numpy como entrada"""</span>
 <span class="linenos">199</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
 <span class="linenos">200</span>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">])</span>
 <span class="linenos">201</span>    
@@ -313,32 +313,32 @@
 <span class="linenos">208</span>
 <span class="linenos">209</span>
 <span class="linenos">210</span><span class="k">def</span><span class="w"> </span><span class="nf">test_verbose_enables_tables_and_details</span><span class="p">(</span><span class="n">capsys</span><span class="p">):</span>
-<span class="linenos">211</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Quando verbose=True, a função imprime passos e tabelas detalhadas.&quot;&quot;&quot;</span>
+<span class="linenos">211</span><span class="w">    </span><span class="sd">"""Quando verbose=True, a função imprime passos e tabelas detalhadas."""</span>
 <span class="linenos">212</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos">213</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos">214</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="linenos">215</span>
 <span class="linenos">216</span>    <span class="n">val</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">newton_dif_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="linenos">217</span>    <span class="n">captured</span> <span class="o">=</span> <span class="n">capsys</span><span class="o">.</span><span class="n">readouterr</span><span class="p">()</span>
-<span class="linenos">218</span>    <span class="k">assert</span> <span class="s2">&quot;Termo&quot;</span> <span class="ow">in</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="ow">or</span> <span class="s2">&quot;Parcial&quot;</span> <span class="ow">in</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span>
+<span class="linenos">218</span>    <span class="k">assert</span> <span class="s2">"Termo"</span> <span class="ow">in</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="ow">or</span> <span class="s2">"Parcial"</span> <span class="ow">in</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span>
 <span class="linenos">219</span>    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">val</span> <span class="o">-</span> <span class="mf">2.25</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
 <span class="linenos">220</span>
 <span class="linenos">221</span>
 <span class="linenos">222</span><span class="k">def</span><span class="w"> </span><span class="nf">test_invalid_xp_raises</span><span class="p">():</span>
-<span class="linenos">223</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;xp deve ser um número finito.&quot;&quot;&quot;</span>
+<span class="linenos">223</span><span class="w">    </span><span class="sd">"""xp deve ser um número finito."""</span>
 <span class="linenos">224</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
 <span class="linenos">225</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
 <span class="linenos">226</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="linenos">227</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="linenos">228</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
 <span class="linenos">229</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">TypeError</span><span class="p">):</span>
-<span class="linenos">230</span>        <span class="n">interpolacoes</span><span class="o">.</span><span class="n">newton_dif_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela</span><span class="p">,</span> <span class="s1">&#39;not-a-number&#39;</span><span class="p">)</span>
+<span class="linenos">230</span>        <span class="n">interpolacoes</span><span class="o">.</span><span class="n">newton_dif_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela</span><span class="p">,</span> <span class="s1">'not-a-number'</span><span class="p">)</span>
 <span class="linenos">231</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
 <span class="linenos">232</span>        <span class="n">interpolacoes</span><span class="o">.</span><span class="n">newton_dif_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tabela</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
 <span class="linenos">233</span>
 <span class="linenos">234</span>
 <span class="linenos">235</span><span class="k">def</span><span class="w"> </span><span class="nf">test_max_grau_limits_degree</span><span class="p">():</span>
-<span class="linenos">236</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Garante que max_grau é limitado a [1, n-1]&quot;&quot;&quot;</span>
+<span class="linenos">236</span><span class="w">    </span><span class="sd">"""Garante que max_grau é limitado a [1, n-1]"""</span>
 <span class="linenos">237</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]</span>
 <span class="linenos">238</span>    <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
 <span class="linenos">239</span>    <span class="n">tabela</span> <span class="o">=</span> <span class="n">interpolacoes</span><span class="o">.</span><span class="n">tabela_diferencas_divididas</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
